@@ -1,0 +1,40 @@
+{
+  "name": "getuser-web",
+  "version": "0.1.0",
+  "description": "Getuser browser SDK for distribution attribution and product events.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dreynxt/getuser-web.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "prepack": "npm run build",
+    "build": "tsc -p tsconfig.json && npm run bundle",
+    "test": "node --test dist/test.js",
+    "bundle": "esbuild src/index.ts --bundle --format=esm --outfile=dist/sdk.js"
+  },
+  "keywords": [
+    "getuser",
+    "analytics",
+    "distribution"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
