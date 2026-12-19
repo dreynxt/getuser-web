@@ -23,7 +23,7 @@
   "scripts": {
     "prepack": "npm run build",
     "build": "tsc -p tsconfig.json && npm run bundle",
-    "test": "node --test dist/test.js",
+    "test": "node --import tsx --test tests/*.test.ts",
     "bundle": "esbuild src/index.ts --bundle --format=esm --outfile=dist/sdk.js"
   },
   "keywords": [
@@ -35,6 +35,7 @@
   "devDependencies": {
     "@types/node": "^22.10.2",
     "esbuild": "^0.24.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.2"
   }
 }
