@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/polymerix-labs/getuser-web/compare/getuser-web-v0.2.0...getuser-web-v0.3.0) (2026-12-20)
+
+
+### Features
+
+* capture gu_act — per-action attribution id (SWE-49) ([#9](https://github.com/polymerix-labs/getuser-web/issues/9)) ([280382e](https://github.com/polymerix-labs/getuser-web/commit/280382efa8ff49aabd9d4b2c26f9609c62313827))
+* **network:** renderRecommendations (SWE-64) ([#11](https://github.com/polymerix-labs/getuser-web/issues/11)) ([a786e70](https://github.com/polymerix-labs/getuser-web/commit/a786e706da58f409ffd3eedd9ba458856fe8cb53))
+
 ## [0.2.0](https://github.com/polymerix-labs/getuser-web/compare/getuser-web-v0.1.1...getuser-web-v0.2.0) (2026-12-20)
 
 
