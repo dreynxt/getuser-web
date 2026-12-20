@@ -1,14 +1,9 @@
 name: release
+run-name: Publish ${{ inputs.tag || github.ref_name }} to npm
 
 on:
   push:
     tags: ["v*"]
-  workflow_call:
-    inputs:
-      tag:
-        required: false
-        type: string
-        description: Tag to release when invoked by release-please.
   workflow_dispatch:
     inputs:
       tag:
@@ -26,12 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
-          registry-url: https://registry.npmjs.org
       - name: Check tag matches package version
         env:
           TAG_NAME: ${{ inputs.tag || github.ref_name }}
@@ -39,7 +33,6 @@ jobs:
           TAG="${TAG_NAME##*-v}"; TAG="${TAG#v}"
           PKG=$(node -p "require('./package.json').version")
           [ "$TAG" = "$PKG" ] || { echo "tag v$TAG != package.json $PKG"; exit 1; }
-      - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
       - run: npm ci && npm run build && npm test
       - name: Create the GitHub Release
         env:
@@ -53,4 +46,5 @@ jobs:
         # The edge serves this artifact — the GitHub release is the single
         # source of truth while npm trusted publishing is being re-linked.
         run: gh release upload "$TAG_NAME" dist/sdk.js --clobber
-      - run: npm publish --access public --provenance # OIDC trusted publishing — no token
+      - name: Publish via npm trusted publishing
+        run: npm publish --access public --provenance --registry=https://registry.npmjs.org
