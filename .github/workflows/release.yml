@@ -9,6 +9,12 @@ on:
         required: false
         type: string
         description: Tag to release when invoked by release-please.
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+        description: Tag to (re)release — e.g. getuser-web-v0.1.1
 
 permissions:
   contents: write
@@ -30,7 +36,7 @@ jobs:
         env:
           TAG_NAME: ${{ inputs.tag || github.ref_name }}
         run: |
-          TAG="${TAG_NAME#v}"
+          TAG="${TAG_NAME##*-v}"; TAG="${TAG#v}"
           PKG=$(node -p "require('./package.json').version")
           [ "$TAG" = "$PKG" ] || { echo "tag v$TAG != package.json $PKG"; exit 1; }
       - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
