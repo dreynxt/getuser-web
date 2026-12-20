@@ -5,7 +5,7 @@
 // Allowlisted query params — attribution only, never user data.
 const ALLOWED_PARAMS = new Set([
   "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-  "ref", "gclid", "fbclid", "gu_ref",
+  "ref", "gclid", "fbclid", "gu_ref", "gu_act",
 ]);
 
 const SENSITIVE_KEY = /pass|pwd|token|secret|key|cookie|auth|session|email|mail|phone|ssn|card|cvv|iban|jwt|bearer/i;
