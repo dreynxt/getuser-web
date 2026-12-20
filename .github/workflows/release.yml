@@ -46,4 +46,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ inputs.tag || github.ref_name }}
         run: gh release create "$TAG_NAME" --generate-notes || gh release view "$TAG_NAME"
+      - name: Attach the sdk.js bundle to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        # The edge serves this artifact — the GitHub release is the single
+        # source of truth while npm trusted publishing is being re-linked.
+        run: gh release upload "$TAG_NAME" dist/sdk.js --clobber
       - run: npm publish --access public --provenance # OIDC trusted publishing — no token
