@@ -11,7 +11,35 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.rp.outputs.releases_created }}
     steps:
       - uses: googleapis/release-please-action@v4
+        id: rp
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+  # Manifest mode emits no plain `tag_name` output — ask the API which
+  # release was just created instead.
+  resolve-tag:
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.name }}
+    steps:
+      - id: tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "name=$(gh release list -L1 --json tagName -q '.[0].tagName')" >> "$GITHUB_OUTPUT"
+
+  # A v* tag pushed by GITHUB_TOKEN does NOT trigger on.push.workflows —
+  # the release workflow is called explicitly instead.
+  release:
+    needs: resolve-tag
+    permissions:
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.resolve-tag.outputs.tag }}
