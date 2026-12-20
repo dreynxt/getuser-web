@@ -7,39 +7,25 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
-    outputs:
-      releases_created: ${{ steps.rp.outputs.releases_created }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: rp
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-  # Manifest mode emits no plain `tag_name` output — ask the API which
-  # release was just created instead.
-  resolve-tag:
-    needs: release-please
-    if: needs.release-please.outputs.releases_created == 'true'
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.tag.outputs.name }}
-    steps:
-      - id: tag
+      # npm checks the caller's workflow identity. Dispatch a standalone
+      # release.yml run so automatic and manual publishes use the same trust.
+      - name: Dispatch npm publication
+        if: steps.rp.outputs.releases_created == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: echo "name=$(gh release list -R ${GITHUB_REPOSITORY} -L1 --json tagName -q '.[0].tagName')" >> "$GITHUB_OUTPUT"
-
-  # A v* tag pushed by GITHUB_TOKEN does NOT trigger on.push.workflows —
-  # the release workflow is called explicitly instead.
-  release:
-    needs: resolve-tag
-    permissions:
-      contents: write
-      id-token: write
-    uses: ./.github/workflows/release.yml
-    with:
-      tag: ${{ needs.resolve-tag.outputs.tag }}
+          TAG: ${{ steps.rp.outputs.tag_name }}
+        run: |
+          TAG="${TAG:-$(gh release list -R "$GITHUB_REPOSITORY" -L1 --json tagName -q '.[0].tagName')}"
+          test -n "$TAG"
+          gh workflow run release.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$TAG"
