@@ -30,7 +30,7 @@ jobs:
         env:
           TAG_NAME: ${{ inputs.tag || github.ref_name }}
         run: |
-          TAG="${TAG_NAME#v}"
+          TAG="${TAG_NAME##*-v}"; TAG="${TAG#v}"
           PKG=$(node -p "require('./package.json').version")
           [ "$TAG" = "$PKG" ] || { echo "tag v$TAG != package.json $PKG"; exit 1; }
       - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
