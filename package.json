@@ -22,9 +22,10 @@
   "sideEffects": false,
   "scripts": {
     "prepack": "npm run build",
-    "build": "tsc -p tsconfig.json && npm run bundle",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "bundle": "esbuild src/index.ts --bundle --format=esm --outfile=dist/sdk.js"
+    "build": "npm run gen-version && tsc -p tsconfig.json && npm run bundle",
+    "test": "npm run gen-version && node --import tsx --test tests/*.test.ts",
+    "bundle": "esbuild src/index.ts --bundle --format=esm --outfile=dist/sdk.js",
+    "gen-version": "node scripts/gen-version.mjs"
   },
   "keywords": [
     "getuser",
