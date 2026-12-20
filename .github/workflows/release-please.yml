@@ -31,7 +31,7 @@ jobs:
       - id: tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: echo "name=$(gh release list -L1 --json tagName -q '.[0].tagName')" >> "$GITHUB_OUTPUT"
+        run: echo "name=$(gh release list -R ${GITHUB_REPOSITORY} -L1 --json tagName -q '.[0].tagName')" >> "$GITHUB_OUTPUT"
 
   # A v* tag pushed by GITHUB_TOKEN does NOT trigger on.push.workflows —
   # the release workflow is called explicitly instead.
