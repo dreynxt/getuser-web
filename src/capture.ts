@@ -75,7 +75,7 @@ export function captureAttribution(): Record<string, string> {
   if (!isBrowser) return {};
   const p = new URLSearchParams(location.search);
   const utm: Record<string, string> = {};
-  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gu_ref"]) {
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gu_ref", "gu_act"]) {
     const v = p.get(k);
     if (v) utm[k] = v.slice(0, 64);
   }

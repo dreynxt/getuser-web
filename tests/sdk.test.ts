@@ -160,6 +160,10 @@ test("scrubUrl keeps only allowlisted params", () => {
   assert.equal(
     scrubUrl("https://x.io/r?fbclid=abc&session_id=zzz"),
     "https://x.io/r?fbclid=abc");
+  // Per-action attribution id — allowed through, user params still stripped.
+  assert.equal(
+    scrubUrl("/p?gu_act=act_123&user_id=u1"),
+    "/p?gu_act=act_123");
 });
 
 test("scrubEventData drops sensitive keys and caps strings", () => {
