@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/polymerix-labs/getuser-web/compare/getuser-web-v0.3.0...getuser-web-v0.3.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **ci:** publish npm from release.yml directly ([#12](https://github.com/polymerix-labs/getuser-web/issues/12)) ([11f7a4d](https://github.com/polymerix-labs/getuser-web/commit/11f7a4de0b9341bc0a15ca81e0c60aa125b9792e))
+
 ## [0.3.0](https://github.com/polymerix-labs/getuser-web/compare/getuser-web-v0.2.0...getuser-web-v0.3.0) (2026-12-20)
 
 
