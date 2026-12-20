@@ -20,3 +20,30 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # package.json must match the release-please manifest — a hand
+      # bump would tag the wrong artifact.
+      - run: |
+          PKG=$(node -p "require('./package.json').version")
+          REL=$(node -p "require('./.release-please-manifest.json')['.']")
+          [ "$PKG" = "$REL" ] || { echo "package.json=$PKG manifest=$REL"; exit 1; }
+
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci && npm run build
+      - name: packed tarball installs and loads
+        run: |
+          npm pack --silent
+          TGZ=$(ls getuser-web-*.tgz | head -1)
+          cd "$(mktemp -d)" && npm init -y >/dev/null && npm install "$OLDPWD/$TGZ" >/dev/null
+          node -e "import('getuser-web').then(m => { if (typeof m.init !== 'function') process.exit(1); console.log('loadable') })"
