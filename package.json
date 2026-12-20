@@ -4,7 +4,7 @@
   "description": "Getuser browser SDK for distribution attribution and product events.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dreynxt/getuser-web.git"
+    "url": "git+https://github.com/polymerix-labs/getuser-web.git"
   },
   "type": "module",
   "main": "./dist/index.js",
