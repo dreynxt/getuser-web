@@ -7,6 +7,9 @@ export interface GetuserConfig {
   endpoint?: string;
   /** true = the user consented → anon id persists across sessions (localStorage). */
   consent?: boolean;
+  /** true = the user opted out — identity is never persisted, a fresh
+   * anonymous id is used per page load. */
+  optOut?: boolean;
   debug?: boolean;
 }
 
@@ -20,7 +23,7 @@ export interface BufferedEvent {
 }
 
 export type ResolvedConfig = Required<Pick<GetuserConfig, "id" | "token">> &
-  Pick<GetuserConfig, "endpoint" | "consent" | "debug">;
+  Pick<GetuserConfig, "endpoint" | "consent" | "optOut" | "debug">;
 
 // Module state — a singleton by design: one tracker per page.
 export const state: {
