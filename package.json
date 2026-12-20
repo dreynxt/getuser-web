@@ -1,6 +1,6 @@
 {
   "name": "getuser-web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Getuser browser SDK for distribution attribution and product events.",
   "repository": {
     "type": "git",
