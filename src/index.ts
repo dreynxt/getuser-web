@@ -87,6 +87,3 @@ export const close = destroy;
 
 // Injected at build time from package.json — never hand-edited.
 export const version = SDK_VERSION;
-
-export { renderRecommendations } from "./network.js";
-export type { NetworkCard } from "./network.js";
